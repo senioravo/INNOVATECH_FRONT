@@ -1,28 +1,36 @@
-const API_BASE =
-    import.meta.env.VITE_API_URL || 'https://innovatech-chile-backend.vercel.app';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
+async function handleResponse(response) {
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    return {
+      error: true,
+      message: data?.message || 'Error en la solicitud.',
+    };
+  }
+  return data;
+}
 
 async function postJson(path, body) {
-    const response = await fetch(`${API_BASE}${path}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-    });
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
 
-    if (!response.ok) {
-        const errorBody = await response.json().catch(() => null);
-        return {
-            error: true,
-            message: errorBody?.message || 'Error en la solicitud.',
-        };
-    }
+  return handleResponse(response);
 }
 
 export async function loginUser(credentials) {
-    return postJson('/api/auth/login', credentials);
+  return postJson('/auth-service/login', credentials);
 }
 
 export async function registerUser(credentials) {
-    return postJson('/api/auth/register', credentials);
+  return postJson('/auth-service/register', credentials);
+}
+
+export async function getProjects(token) {
+  return getJson('/project-manager-service/projects', token);
 }

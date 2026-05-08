@@ -1,14 +1,19 @@
-function ProjectManager({ user, projects, onLogout }) {
+function ProjectManager({ user, projects, onLogout, onRefresh }) {
   return (
     <section className="card">
       <div className="project-header">
         <div>
           <h2>Bienvenido, {user.name || user.email}</h2>
-          <p>Estos son los proyectos a los que tienes acceso.</p>
+          <p>Project-manager-service conectado para Innovatech Chile.</p>
         </div>
-        <button className="button-secondary" onClick={onLogout}>
-          Cerrar sesión
-        </button>
+        <div className="project-actions">
+          <button className="button-secondary" onClick={onRefresh}>
+            Actualizar proyectos
+          </button>
+          <button className="button-secondary" onClick={onLogout}>
+            Cerrar sesión
+          </button>
+        </div>
       </div>
 
       <div className="project-list">

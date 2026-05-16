@@ -1,49 +1,26 @@
-import { useState } from 'react';
-import Login from './components/Login';
-import ProjectManager from './components/ProjectManager';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import DashboardPage from './pages/DashboardPage';
+import LoginPage from './pages/LoginPage';
 
-function App() {
-  const [user, setUser] = useState(null);
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
+export default function App() {
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <div>
-          <p className="brand-subtitle">Innovatech Chile</p>
-          <h1>Gestión de proyectos</h1>
-        </div>
-      </header>
-
-      <main className="app-main">
-        {!user ? (
-          <Login
-            onSuccess={(userData, projectList) => {
-              setUser(userData);
-              setProjects(projectList);
-              setError('');
-            }}
-            setLoading={setLoading}
-            setError={setError}
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
           />
-        ) : (
-          <ProjectManager
-            user={user}
-            projects={projects}
-            onLogout={() => {
-              setUser(null);
-              setProjects([]);
-            }}
-          />
-        )}
-      </main>
-
-      {loading && <div className="loading-indicator">Cargando...</div>}
-      {error && <div className="error-banner">{error}</div>}
-    </div>
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
-
-export default App;

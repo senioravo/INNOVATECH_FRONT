@@ -16,13 +16,13 @@ function Login({ onSuccess, setLoading, setError }) {
         ? await loginUser({ email, password })
         : await registerUser({ email, password });
 
-      if (response?.user) {
-        onSuccess(response.user, response.projects ?? []);
+      if (response?.user && response?.token) {
+        onSuccess(response.user, response.token);
       } else {
-        setError(response?.message || 'Error desconocido.');
+        setError(response?.message || 'Las credenciales no son válidas.');
       }
     } catch (err) {
-      setError('No se pudo conectar con la base de datos.');
+      setError('No se pudo conectar con el servicio de autenticación.');
     } finally {
       setLoading(false);
     }
@@ -32,7 +32,7 @@ function Login({ onSuccess, setLoading, setError }) {
     <section className="card card-panel">
       <div className="section-title">
         <h2>{mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</h2>
-        <p>Accede a tus proyectos de Innovatech Chile.</p>
+        <p>Auth-service de Innovatech Chile para comenzar a gestionar proyectos.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="form-grid">

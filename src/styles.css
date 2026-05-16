@@ -45,6 +45,13 @@ input {
     font-size: 2rem;
 }
 
+.page-description {
+    margin: 12px 0 0;
+    color: #667085;
+    max-width: 560px;
+    line-height: 1.6;
+}
+
 .app-main {
     min-height: 540px;
 }
@@ -143,6 +150,12 @@ input:focus {
     gap: 16px;
     align-items: center;
     margin-bottom: 24px;
+}
+
+.project-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .project-list {
